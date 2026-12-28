@@ -1,0 +1,7 @@
+__pycache__/
+src/wl_cache/
+out/
+figures/*.pdf
+figures/*.aux
+figures/*.log
+.DS_Store

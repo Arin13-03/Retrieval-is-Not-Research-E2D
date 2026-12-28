@@ -1,0 +1,27 @@
+\documentclass[10pt,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\small
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, text width=103pt, minimum height=74pt, inner sep=3pt, anchor=north},
+  arr/.style={-{Stealth[length=5pt]}, thick},
+  lab/.style={fill=white, inner sep=1pt},
+  fail/.style={text width=109pt, align=center, anchor=north}]
+\node[box] (d1) at (0,0) {\textbf{D1 Discovery}\\[1pt] Does $R_K$ cover every evidential role the task needs?\\[1pt] nDCG$_\tau$, role coverage RC, counter-evidence recall CR\\[1pt] \textit{factor} $P(R)$};
+\node[box] (d2) at (129pt,0) {\textbf{D2 Traceability}\\[1pt] Can each claim be traced to a passage that supports it?\\[1pt] link validity LV, citation precision and recall\\[1pt] \textit{factor} $P(A\,|\,R)$};
+\node[box] (d3) at (258pt,0) {\textbf{D3 Synthesis fidelity}\\[1pt] Are scope, conditions, and disagreement preserved?\\[1pt] faithfulness $\Phi$, conflict preservation CP\\[1pt] \textit{factor} $P(F\,|\,RA)$};
+\node[box] (d4) at (387pt,0) {\textbf{D4 Decision utility}\\[1pt] Is the decision better, at lower total effort?\\[1pt] decision gain $\Delta Q$, effort $T$, net utility $U_\lambda$\\[1pt] \textit{factor} $P(D\,|\,RAF)$};
+\draw[arr] (d1.east) -- node[lab, above=2pt] {$R_K$} (d2.west);
+\draw[arr] (d2.east) -- node[lab, above=2pt] {$\pi$} (d3.west);
+\draw[arr] (d3.east) -- node[lab, above=2pt] {$S$} (d4.west);
+\node[fail] (f1) at ($(d1.south)+(0,-2pt)$) {\textit{fails as:} a topical list without the counterexample};
+\node[fail] (f2) at ($(d2.south)+(0,-2pt)$) {\textit{fails as:} valid-looking, non-supporting citations};
+\node[fail] (f3) at ($(d3.south)+(0,-2pt)$) {\textit{fails as:} mixed findings flattened into consensus};
+\node[fail] (f4) at ($(d4.south)+(0,-2pt)$) {\textit{fails as:} faster search offset by checking};
+\draw[-{Stealth[length=5pt]}, dashed, thick] ($(f1.south)+(0,-1pt)$) -- ++(0,-9pt) -| node[pos=0.25, below=1pt] {omitted evidence ($\omega$) is never cited, so no amount of citation checking reveals it (Prop.~2)} ($(f4.south)+(0,-1pt)$);
+\end{tikzpicture}
+\end{document}

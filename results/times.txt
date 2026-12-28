@@ -1,0 +1,4 @@
+study 172 s
+insert 33 s
+refsup 78 s
+cores 2 cpu
